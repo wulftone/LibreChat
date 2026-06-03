@@ -9,7 +9,7 @@ services:
     depends_on:
       - mongodb
       - rag_api
-    image: registry.librechat.ai/danny-avila/librechat-dev:latest
+    image: librechat-local:latest
     restart: always
     extra_hosts:
       - "host.docker.internal:host-gateway"

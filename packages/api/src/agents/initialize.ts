@@ -953,6 +953,7 @@ export async function initializeAgent(
       user: req.user ? (req.user as unknown as TUser) : null,
       now: req.conversationCreatedAt,
     });
+    logger.debug(`[Agent ${agent.name}] Resolved instructions: ${resolvedInstructions}`);
     if (hasTemporalSpecialVars(agent.instructions)) {
       agent.instructions = undefined;
       appendAdditionalInstructions(agent, resolvedInstructions);
