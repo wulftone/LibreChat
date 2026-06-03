@@ -5,6 +5,8 @@ export * from './Skills';
 export * from './Files';
 /* Memories */
 export * from './Memories';
+/* User Location */
+export * from './Location';
 export * from './Messages';
 export * from './Misc';
 export * from './Tools';

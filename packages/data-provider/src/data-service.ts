@@ -1230,6 +1230,10 @@ export const createMemory = (data: {
   return request.post(endpoints.memories(), data);
 };
 
+export const updateUserLocation = (location: string): Promise<{ success: boolean; location: string }> => {
+  return request.patch(endpoints.location(), { location });
+};
+
 export function searchPrincipals(
   params: q.PrincipalSearchParams,
 ): Promise<q.PrincipalSearchResponse> {

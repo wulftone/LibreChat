@@ -7,7 +7,9 @@ export default function usePersonalizationAccess() {
     permission: Permissions.OPT_OUT,
   });
 
-  const hasAnyPersonalizationFeature = hasMemoryOptOut;
+  // Location does not require a special permission — only JWT auth.
+  // Always show the Personalization tab when the user is authenticated.
+  const hasAnyPersonalizationFeature = true;
 
   return {
     hasMemoryOptOut,

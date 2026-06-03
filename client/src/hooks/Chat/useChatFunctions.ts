@@ -173,6 +173,18 @@ export default function useChatFunctions({
         user,
       });
     }
+    if (conversation?.instructions) {
+      conversation.instructions = replaceSpecialVars({
+        text: conversation.instructions,
+        user,
+      });
+    }
+    if (conversation?.additional_instructions) {
+      conversation.additional_instructions = replaceSpecialVars({
+        text: conversation.additional_instructions,
+        user,
+      });
+    }
 
     // construct the query message
     // this is not a real messageId, it is used as placeholder before real messageId returned

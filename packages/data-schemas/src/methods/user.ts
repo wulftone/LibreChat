@@ -241,6 +241,24 @@ export function createUserMethods(mongoose: typeof import('mongoose')) {
   }
 
   /**
+   * Update a user's stored location string.
+   */
+  async function updateUserLocation(
+    userId: string,
+    location: string,
+  ): Promise<IUser | null> {
+    const User = mongoose.models.User;
+    const updateOperation = {
+      $set: { 'personalization.location': location },
+    };
+
+    return await User.findByIdAndUpdate(userId, updateOperation, {
+      new: true,
+      runValidators: true,
+    }).lean<IUser>();
+  }
+
+  /**
    * Search for users by pattern matching on name, email, or username (case-insensitive)
    * @param searchPattern - The pattern to search for
    * @param limit - Maximum number of results to return
@@ -358,6 +376,7 @@ export function createUserMethods(mongoose: typeof import('mongoose')) {
     deleteUserById,
     updateUserPlugins,
     toggleUserMemories,
+    updateUserLocation,
   };
 }
 

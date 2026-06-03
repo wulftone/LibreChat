@@ -454,6 +454,10 @@ export function replaceSpecialVars({
     result = result.replace(/{{\s*current_user\s*}}/gi, user.name);
   }
 
+  if (user?.personalization?.location) {
+    result = result.replace(/{{\s*current_location\s*}}/gi, user.personalization.location);
+  }
+
   return result;
 }
 

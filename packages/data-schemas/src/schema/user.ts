@@ -133,6 +133,10 @@ const userSchema = new Schema<IUser>(
           type: Boolean,
           default: true,
         },
+        location: {
+          type: String,
+          default: '',
+        },
       },
       default: {},
     },

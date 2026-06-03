@@ -221,6 +221,7 @@ export type TUser = {
   backupCodes?: TBackupCode[];
   personalization?: {
     memories?: boolean;
+    location?: string;
   };
   createdAt: string;
   updatedAt: string;

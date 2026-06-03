@@ -78,6 +78,8 @@ export enum QueryKeys {
   skillFavorites = 'skillFavorites',
   /* Per-user skill active/inactive overrides */
   skillStates = 'skillStates',
+  /* User location */
+  userLocation = 'userLocation',
   /* General user favorites */
   favorites = 'favorites',
 }
@@ -118,4 +120,5 @@ export enum MutationKeys {
   updateSkillNode = 'updateSkillNode',
   deleteSkillNode = 'deleteSkillNode',
   updateSkillNodeContent = 'updateSkillNodeContent',
+  updateUserLocation = 'updateUserLocation',
 }
