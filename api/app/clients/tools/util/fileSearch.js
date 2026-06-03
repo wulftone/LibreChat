@@ -98,21 +98,13 @@ const createFileSearchTool = async ({ userId, files, entity_id, fileCitations = 
 
       /**
        * @param {import('librechat-data-provider').TFile} file
-       * @returns {{ file_id: string, query: string, k: number, entity_id?: string }}
+       * @returns {{ file_id: string, query: string, k: number }}
        */
-      const createQueryBody = (file) => {
-        const body = {
-          file_id: file.file_id,
-          query,
-          k: 5,
-        };
-        if (!entity_id) {
-          return body;
-        }
-        body.entity_id = entity_id;
-        logger.debug(`[${Tools.file_search}] RAG API /query body`, body);
-        return body;
-      };
+      const createQueryBody = (file) => ({
+        file_id: file.file_id,
+        query,
+        k: 5,
+      });
 
       const queryPromises = files.map((file) =>
         axios
